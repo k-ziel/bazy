@@ -17,11 +17,19 @@ Zadanie 1. Utworzenie bazy danych i import danych
 ------------------------------------------------------------
 
 1. Utwórz bazę danych o nazwie mieszalnia.
+CREATE DATABASE `32_mieszalnia`;
 2. Wybierz utworzoną bazę danych.
+USE `32_mieszalnia`
 3. Zaimportuj zawartość pliku mieszalnia.sql.
 4. Sprawdź, czy po imporcie w bazie znajdują się tabele:
    - klienci
    - zamowienia
+
+SHOW TABLES;
+
+Tables_in_32_mieszalnia
+klienci
+zamowienia
 
 ------------------------------------------------------------
 Zadanie 2. Tworzenie użytkownika
@@ -33,6 +41,8 @@ Utwórz użytkownika:
 - host: localhost
 - hasło: Sprzedawca123!
 
+CREATE USER '32_sprzedawca'@'localhost' identified by 'Sprzedawca123!'
+
 ------------------------------------------------------------
 Zadanie 3. Zmiana hasła użytkownika
 ------------------------------------------------------------
@@ -41,12 +51,16 @@ Zmień hasło użytkownika sprzedawca na:
 
 NoweHaslo123!
 
+ALTER USER '32_sprzedawca'@'localhost' identified by 'NoweHaslo123!';
+
 ------------------------------------------------------------
 Zadanie 4. Blokowanie i odblokowanie konta
 ------------------------------------------------------------
 
 1. Zablokuj konto użytkownika sprzedawca.
+ALTER USER '32_sprzedawca'@'localhost' account LOCK
 2. Odblokuj konto użytkownika sprzedawca.
+ALTER USER '32_sprzedawca'@'localhost' account UNLOCK
 
 ------------------------------------------------------------
 Zadanie 5. Wyświetlenie uprawnień
@@ -55,6 +69,13 @@ Zadanie 5. Wyświetlenie uprawnień
 Wyświetl wszystkie uprawnienia przypisane użytkownikowi sprzedawca.
 
 Do odpowiedzi dołącz wynik działania polecenia.
+
+SHOW GRANTS FOR '32_sprzedawca'@'localhost'
+
+GRANT USAGE ON *.* TO `32_sprzedawca`@`localhost` ...
+
+
+
 
 ------------------------------------------------------------
 Zadanie 6. Nadawanie uprawnień do bazy danych
@@ -68,6 +89,8 @@ Nadaj użytkownikowi sprzedawca uprawnienia:
 
 do całej bazy danych mieszalnia.
 
+GRANT SELECT, INSERT, UPDATE on 32_mieszalnia.* to  '32_sprzedawca'@'localhost'
+
 ------------------------------------------------------------
 Zadanie 7. Uprawnienia do tabeli
 ------------------------------------------------------------
@@ -80,6 +103,9 @@ Utwórz użytkownika:
 
 Nadaj mu wyłącznie możliwość odczytu danych z tabeli klienci.
 
+CREATE USER `32_biuro`@`localhost` identified by 'Biuro123!'
+GRANT SELECT on 32_mieszalnia.klienci to `32_biuro`@`localhost`;
+
 ------------------------------------------------------------
 Zadanie 8. Uprawnienia do wybranych kolumn
 ------------------------------------------------------------
@@ -91,11 +117,15 @@ Użytkownik biuro ma mieć dostęp wyłącznie do kolumn:
 
 w tabeli klienci.
 
+GRANT SELECT(Nazwisko, Imie) on 32_mieszalnia.klienci to `32_biuro`@`localhost`;
+
 ------------------------------------------------------------
 Zadanie 9. Odebranie uprawnień
 ------------------------------------------------------------
 
 Odbierz użytkownikowi sprzedawca uprawnienie UPDATE do całej bazy danych.
+
+REVOKE UPDATE on `32_mieszalnia`
 
 ------------------------------------------------------------
 Zadanie 10. Tworzenie widoku
@@ -112,6 +142,8 @@ zawierający pola:
 - Imie
 
 z tabeli klienci.
+
+CREATE VIEW `32_vw_klienci` AS SELECT Id, Nazwisko, Imie FROM klienci
 
 ------------------------------------------------------------
 Zadanie 11. Tworzenie drugiego widoku
@@ -130,11 +162,15 @@ zawierający pola:
 
 z tabeli zamowienia.
 
+CREATE VIEW `32_vw_zamowienia` AS SELECT id, kod_koloru, pojemnosc, data_odbioru FROM zamowienia;
+
 ------------------------------------------------------------
 Zadanie 12. Uprawnienia do widoku
 ------------------------------------------------------------
 
 Nadaj użytkownikowi biuro uprawnienie umożliwiające odczyt danych wyłącznie z widoku vw_klienci.
+
+GRANT SELECT on 32_mieszalnia.32_vw_klienci to `32_biuro`@`localhost`
 
 ------------------------------------------------------------
 Zadanie 13. Zadanie łączone
@@ -145,6 +181,8 @@ Utwórz użytkownika:
 - nazwa: kierownik
 - host: localhost
 - hasło: Kierownik123!
+
+CREATE USER '32_kierownik'@'localhost' identified by 'Kierownik123!';
 
 Użytkownik powinien:
 
