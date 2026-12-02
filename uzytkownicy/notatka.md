@@ -118,3 +118,13 @@ select \* from sale;
 
 
 
+\-----uczen2 może wyswietlać zawartośc i strukturę tabeli
+
+CREATE user 'gosc2'@'%' identified by 'haslo123';
+
+grant select on ti2\_uczelnia.przedmioty to 'gosc2'@'%';
+
+
+
+grant select(nazwisko) on ti2\_uczelnia.pracownicy to 'gosc2'@'%';
+

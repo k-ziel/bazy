@@ -125,7 +125,7 @@ Zadanie 9. Odebranie uprawnień
 
 Odbierz użytkownikowi sprzedawca uprawnienie UPDATE do całej bazy danych.
 
-REVOKE UPDATE on `32_mieszalnia`
+REVOKE UPDATE ON `32_mieszalnia`.* FROM '32_sprzedawca'@'localhost'
 
 ------------------------------------------------------------
 Zadanie 10. Tworzenie widoku
@@ -170,7 +170,7 @@ Zadanie 12. Uprawnienia do widoku
 
 Nadaj użytkownikowi biuro uprawnienie umożliwiające odczyt danych wyłącznie z widoku vw_klienci.
 
-GRANT SELECT on 32_mieszalnia.32_vw_klienci to `32_biuro`@`localhost`
+GRANT SELECT on `32_mieszalnia`.`32_vw_klienci` to `32_biuro`@`localhost`
 
 ------------------------------------------------------------
 Zadanie 13. Zadanie łączone
@@ -191,7 +191,14 @@ Użytkownik powinien:
 - mieć możliwość usuwania widoków,
 - mieć możliwość nadawania uprawnień innym użytkownikom.
 
+GRANT ALL PRIVILEGES on `32_mieszalnia`.`32_vw_klienci` to `32_kierownik`@`localhost` WITH GRANT OPTION;
+
 Wyświetl wszystkie uprawnienia przypisane użytkownikowi kierownik.
+
+SHOW GRANTS FOR '32_kierownik'@'localhost';
+
+GRANT USAGE ON *.* TO `32_kierownik`@`localhost` IDENTIFIED BY PASSWORD '*BBA3F61F692B523599FD675C2CB9891E213ABC52'
+GRANT ALL PRIVILEGES ON `32_mieszalnia`.`32_vw_klienci` TO `32_kierownik`@`localhost` WITH GRANT OPTION
 
 Do odpowiedzi dołącz wynik działania polecenia.
 
@@ -208,6 +215,8 @@ Zmodyfikuj widok vw_klienci tak, aby zawierał pola:
 
 Do modyfikacji wykorzystaj polecenie CREATE OR REPLACE VIEW.
 
+CREATE OR REPLACE VIEW vw_klienci AS SELECT Id, Nazwisko, Imie, Plec FROM klienci
+
 ------------------------------------------------------------
 Zadanie 15. Wyświetlenie definicji widoku 
 ------------------------------------------------------------
@@ -217,6 +226,8 @@ Wyświetl definicję widoku:
 vw_klienci
 
 Wykorzystaj polecenie SHOW 
+
+SHOW CREATE VIEW vw_klienci;
 
 ------------------------------------------------------------
 Zadanie 16. Widok z warunkiem
@@ -228,6 +239,8 @@ vw_duze_zamowienia
 
 zawierający wszystkie kolumny tabeli zamowienia dla rekordów, w których pojemnosc jest większa od 5.
 
+CREATE VIEW `32_vw_duze_zamowienia` AS SELECT * FROM zamowienia WHERE zamowienia.pojemnosc > 5;
+
 ------------------------------------------------------------
 Zadanie 17. Nadawanie uprawnień do wielu widoków
 ------------------------------------------------------------
@@ -238,6 +251,10 @@ Nadaj użytkownikowi biuro uprawnienie SELECT do widoków:
 - vw_zamowienia
 - vw_duze_zamowienia
 
+GRANT SELECT on `32_mieszalnia`.`32_vw_klienci` TO '32_biuro'@'localhost';
+GRANT SELECT on `32_mieszalnia`.`32_vw_zamowienia` TO '32_biuro'@'localhost';
+GRANT SELECT on `32_mieszalnia`.`32_vw_duze_zamowienia` TO '32_biuro'@'localhost';
+
 ------------------------------------------------------------
 Zadanie 18. Odebranie dostępu do widoku
 ------------------------------------------------------------
@@ -246,6 +263,9 @@ Odbierz użytkownikowi biuro uprawnienie SELECT do widoku:
 
 vw_zamowienia
 
+REVOKE SELECT ON `32_vw_zamowienia`.* FROM '32_biuro'@'localhost';
+
+
 ------------------------------------------------------------
 Zadanie 19. Usunięcie widoku
 ------------------------------------------------------------
@@ -253,6 +273,8 @@ Zadanie 19. Usunięcie widoku
 Usuń widok:
 
 vw_duze_zamowienia
+
+DROP VIEW `32_vw_duze_zamowienia`
 
 ------------------------------------------------------------
 Zadanie 20. Widok dla kierownika
@@ -271,6 +293,10 @@ zawierający pola:
 
 Następnie nadaj użytkownikowi kierownik uprawnienie SELECT do tego widoku.
 
+CREATE VIEW `32_vw_podsumowanie_zamowien` AS SELECT id, kod_koloru, pojemnosc, data_odbioru FROM zamowienia
+GRANT SELECT on `32_mieszalnia`.`32_vw_podsumowanie_zamowien` to  '32_kierownik'@'localhost'
+
+
 ------------------------------------------------------------
 Zadanie 21. Tworzenie i wykorzystanie roli
 ------------------------------------------------------------
@@ -279,14 +305,36 @@ Zadanie 21. Tworzenie i wykorzystanie roli
 
 pracownik_biura
 
+CREATE ROLE '32_pracownik_biura'
+
 2. Nadaj tej roli uprawnienia:
 
 - SELECT do tabeli klienci
 - SELECT do widoku vw_klienci
 
+GRANT SELECT ON `32_mieszalnia`.klienci TO '32_pracownik_biura'
+GRANT SELECT ON `32_mieszalnia`.`32_vw_klienci` TO '32_pracownik_biura';
+
 3. Przypisz rolę użytkownikowi biuro.
+
+GRANT '32_pracownik_biura' TO '32_biuro'@'localhost'
+
 4. Ustaw rolę jako domyślną dla użytkownika biuro.
+
+SET DEFAULT ROLE '32_pracownik_biura' FOR '32_biuro'@'localhost';
+
 5. Wyświetl uprawnienia użytkownika biuro.
+
+SHOW GRANTS FOR '32_biuro'@'localhost'
+
+Grants for 32_biuro@localhost
+GRANT `32_pracownik_biura` TO `32_biuro`@`localhost`
+GRANT USAGE ON *.* TO `32_biuro`@`localhost` IDENTIFIED BY PASSWORD '*C2556221DE4660C4D6B6C0E9734443104D987B9B'
+GRANT ALL PRIVILEGES ON `32_mieszalnia`.`32_vw_klienci` TO `32_biuro`@`localhost` WITH GRANT OPTION
+GRANT SELECT ON `32_mieszalnia`.`32_vw_duze_zamowienia` TO `32_biuro`@`localhost`
+GRANT SELECT ON `32_mieszalnia`.`32_vw_zamowienia` TO `32_biuro`@`localhost`
+GRANT SELECT, SELECT (`Imie`, `Nazwisko`) ON `32_mieszalnia`.`klienci` TO `32_biuro`@`localhost`
+SET DEFAULT ROLE `32_pracownik_biura` FOR `32_biuro`@`localhost`
 
 Do odpowiedzi dołącz wynik działania polecenia.
 
@@ -302,7 +350,18 @@ do widoku:
 
 vw_zamowienia
 
+GRANT SELECT ON `32_mieszalnia`.`32_vw_zamowienia` TO `32_pracownik_biura`
+
 Następnie wyświetl uprawnienia tej roli.
+
+SHOW GRANTS FOR `32_pracownik_biura`;
+
+Grants for 32_pracownik_biura
+GRANT USAGE ON *.* TO `32_pracownik_biura`
+GRANT SELECT ON `32_mieszalnia`.`klienci` TO `32_pracownik_biura`
+GRANT SELECT ON `32_mieszalnia`.`32_vw_klienci` TO `32_pracownik_biura`
+GRANT SELECT ON `32_mieszalnia`.`32_vw_zamowienia` TO `32_pracownik_biura`
+
 
 ------------------------------------------------------------
 Zadanie 23. Odebranie uprawnień roli
@@ -316,6 +375,8 @@ do widoku:
 
 vw_zamowienia
 
+REVOKE SELECT ON `32_mieszalnia`.`32_vw_zamowienia` FROM `32_pracownik_biura`
+
 ------------------------------------------------------------
 Zadanie 24. Usunięcie roli
 ------------------------------------------------------------
@@ -326,3 +387,14 @@ pracownik_biura
 
 Następnie sprawdź, czy użytkownik biuro nadal posiada przypisane uprawnienia wynikające z tej roli.
 
+DROP ROLE '32_pracownik_biura'
+
+SHOW GRANTS FOR '32_biuro'@'localhost';
+
+Grants for 32_biuro@localhost
+GRANT USAGE ON *.* TO `32_biuro`@`localhost` IDENTIFIED BY PASSWORD '*C2556221DE4660C4D6B6C0E9734443104D987B9B'
+GRANT ALL PRIVILEGES ON `32_mieszalnia`.`32_vw_klienci` TO `32_biuro`@`localhost` WITH GRANT OPTION
+GRANT SELECT, SELECT (`Imie`, `Nazwisko`) ON `32_mieszalnia`.`klienci` TO `32_biuro`@`localhost`
+GRANT SELECT ON `32_mieszalnia`.`32_vw_duze_zamowienia` TO `32_biuro`@`localhost`
+GRANT SELECT ON `32_mieszalnia`.`32_vw_zamowienia` TO `32_biuro`@`localhost`
+SET DEFAULT ROLE `32_pracownik_biura` FOR `32_biuro`@`localhost`
