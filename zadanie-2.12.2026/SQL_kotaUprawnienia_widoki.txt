@@ -1,0 +1,290 @@
+Zarządzanie użytkownikami, uprawnieniami, rolami i widokami 
+
+W odpowiedzi należy przesłać jeden plik tekstowy zawierający wszystkie polecenia SQL realizujące zadania. Dla zadań 5, 13, 21  należy dodatkowo wkleić wynik wykonania wskazanych poleceń.
+
+!!!!!!!!!!!!       UWAGA        !!!!!!!
+każdą tworzona nazwę bazę, nazwę użytkownika, widoku, roli itp. poprzedzić swoim numerem dziennika
+np. gdy twój numer w dzienniku to 9
+w zadaniu 1 :
+Utwórz bazę danych o nazwie mieszalnia.
+
+wykonasz poleceniu SQL tworząc bazę 9_mieszalnia
+w zadaniu 2:
+sprzedawca -> 9_sprzedawca 
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+------------------------------------------------------------
+Zadanie 1. Utworzenie bazy danych i import danych
+------------------------------------------------------------
+
+1. Utwórz bazę danych o nazwie mieszalnia.
+2. Wybierz utworzoną bazę danych.
+3. Zaimportuj zawartość pliku mieszalnia.sql.
+4. Sprawdź, czy po imporcie w bazie znajdują się tabele:
+   - klienci
+   - zamowienia
+
+------------------------------------------------------------
+Zadanie 2. Tworzenie użytkownika
+------------------------------------------------------------
+
+Utwórz użytkownika:
+
+- nazwa: sprzedawca
+- host: localhost
+- hasło: Sprzedawca123!
+
+------------------------------------------------------------
+Zadanie 3. Zmiana hasła użytkownika
+------------------------------------------------------------
+
+Zmień hasło użytkownika sprzedawca na:
+
+NoweHaslo123!
+
+------------------------------------------------------------
+Zadanie 4. Blokowanie i odblokowanie konta
+------------------------------------------------------------
+
+1. Zablokuj konto użytkownika sprzedawca.
+2. Odblokuj konto użytkownika sprzedawca.
+
+------------------------------------------------------------
+Zadanie 5. Wyświetlenie uprawnień
+------------------------------------------------------------
+
+Wyświetl wszystkie uprawnienia przypisane użytkownikowi sprzedawca.
+
+Do odpowiedzi dołącz wynik działania polecenia.
+
+------------------------------------------------------------
+Zadanie 6. Nadawanie uprawnień do bazy danych
+------------------------------------------------------------
+
+Nadaj użytkownikowi sprzedawca uprawnienia:
+
+- SELECT
+- INSERT
+- UPDATE
+
+do całej bazy danych mieszalnia.
+
+------------------------------------------------------------
+Zadanie 7. Uprawnienia do tabeli
+------------------------------------------------------------
+
+Utwórz użytkownika:
+
+- nazwa: biuro
+- host: localhost
+- hasło: Biuro123!
+
+Nadaj mu wyłącznie możliwość odczytu danych z tabeli klienci.
+
+------------------------------------------------------------
+Zadanie 8. Uprawnienia do wybranych kolumn
+------------------------------------------------------------
+
+Użytkownik biuro ma mieć dostęp wyłącznie do kolumn:
+
+- Nazwisko
+- Imie
+
+w tabeli klienci.
+
+------------------------------------------------------------
+Zadanie 9. Odebranie uprawnień
+------------------------------------------------------------
+
+Odbierz użytkownikowi sprzedawca uprawnienie UPDATE do całej bazy danych.
+
+------------------------------------------------------------
+Zadanie 10. Tworzenie widoku
+------------------------------------------------------------
+
+Utwórz widok:
+
+vw_klienci
+
+zawierający pola:
+
+- Id
+- Nazwisko
+- Imie
+
+z tabeli klienci.
+
+------------------------------------------------------------
+Zadanie 11. Tworzenie drugiego widoku
+------------------------------------------------------------
+
+Utwórz widok:
+
+vw_zamowienia
+
+zawierający pola:
+
+- id
+- kod_koloru
+- pojemnosc
+- data_odbioru
+
+z tabeli zamowienia.
+
+------------------------------------------------------------
+Zadanie 12. Uprawnienia do widoku
+------------------------------------------------------------
+
+Nadaj użytkownikowi biuro uprawnienie umożliwiające odczyt danych wyłącznie z widoku vw_klienci.
+
+------------------------------------------------------------
+Zadanie 13. Zadanie łączone
+------------------------------------------------------------
+
+Utwórz użytkownika:
+
+- nazwa: kierownik
+- host: localhost
+- hasło: Kierownik123!
+
+Użytkownik powinien:
+
+- posiadać pełne prawa do bazy mieszalnia,
+- mieć możliwość tworzenia widoków,
+- mieć możliwość usuwania widoków,
+- mieć możliwość nadawania uprawnień innym użytkownikom.
+
+Wyświetl wszystkie uprawnienia przypisane użytkownikowi kierownik.
+
+Do odpowiedzi dołącz wynik działania polecenia.
+
+------------------------------------------------------------
+Zadanie 14. Modyfikacja widoku
+------------------------------------------------------------
+
+Zmodyfikuj widok vw_klienci tak, aby zawierał pola:
+
+- Id
+- Nazwisko
+- Imie
+- Plec
+
+Do modyfikacji wykorzystaj polecenie CREATE OR REPLACE VIEW.
+
+------------------------------------------------------------
+Zadanie 15. Wyświetlenie definicji widoku 
+------------------------------------------------------------
+
+Wyświetl definicję widoku:
+
+vw_klienci
+
+Wykorzystaj polecenie SHOW 
+
+------------------------------------------------------------
+Zadanie 16. Widok z warunkiem
+------------------------------------------------------------
+
+Utwórz widok:
+
+vw_duze_zamowienia
+
+zawierający wszystkie kolumny tabeli zamowienia dla rekordów, w których pojemnosc jest większa od 5.
+
+------------------------------------------------------------
+Zadanie 17. Nadawanie uprawnień do wielu widoków
+------------------------------------------------------------
+
+Nadaj użytkownikowi biuro uprawnienie SELECT do widoków:
+
+- vw_klienci
+- vw_zamowienia
+- vw_duze_zamowienia
+
+------------------------------------------------------------
+Zadanie 18. Odebranie dostępu do widoku
+------------------------------------------------------------
+
+Odbierz użytkownikowi biuro uprawnienie SELECT do widoku:
+
+vw_zamowienia
+
+------------------------------------------------------------
+Zadanie 19. Usunięcie widoku
+------------------------------------------------------------
+
+Usuń widok:
+
+vw_duze_zamowienia
+
+------------------------------------------------------------
+Zadanie 20. Widok dla kierownika
+------------------------------------------------------------
+
+Utwórz widok:
+
+vw_podsumowanie_zamowien
+
+zawierający pola:
+
+- id
+- kod_koloru
+- pojemnosc
+- data_odbioru
+
+Następnie nadaj użytkownikowi kierownik uprawnienie SELECT do tego widoku.
+
+------------------------------------------------------------
+Zadanie 21. Tworzenie i wykorzystanie roli
+------------------------------------------------------------
+
+1. Utwórz rolę:
+
+pracownik_biura
+
+2. Nadaj tej roli uprawnienia:
+
+- SELECT do tabeli klienci
+- SELECT do widoku vw_klienci
+
+3. Przypisz rolę użytkownikowi biuro.
+4. Ustaw rolę jako domyślną dla użytkownika biuro.
+5. Wyświetl uprawnienia użytkownika biuro.
+
+Do odpowiedzi dołącz wynik działania polecenia.
+
+------------------------------------------------------------
+Zadanie 22. Modyfikacja uprawnień roli
+------------------------------------------------------------
+
+Zmodyfikuj rolę pracownik_biura tak, aby dodatkowo posiadała uprawnienie:
+
+- SELECT
+
+do widoku:
+
+vw_zamowienia
+
+Następnie wyświetl uprawnienia tej roli.
+
+------------------------------------------------------------
+Zadanie 23. Odebranie uprawnień roli
+------------------------------------------------------------
+
+Odbierz roli pracownik_biura uprawnienie:
+
+SELECT
+
+do widoku:
+
+vw_zamowienia
+
+------------------------------------------------------------
+Zadanie 24. Usunięcie roli
+------------------------------------------------------------
+
+Usuń rolę:
+
+pracownik_biura
+
+Następnie sprawdź, czy użytkownik biuro nadal posiada przypisane uprawnienia wynikające z tej roli.
+
